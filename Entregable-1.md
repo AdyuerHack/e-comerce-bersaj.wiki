@@ -1,0 +1,5 @@
+3. Preparación para una API Gateway.
+- La comunicación con el cliente ya cuenta con HTTP/REST. El endpoint "POST /checkout/" ya utiliza DRF y APIView. Un gateway puede recibir la petición y redireccionarla a la app de Django.
+- La lógica de negocio está separada de la capa HTTP: tenemos views.py > services.py > domain/. CheckoutView se encarga de HTTP, y CheckoutService se encarga del proceso de pago. La lógica de un gateway interactúa directamente con el cliente y la app en Django; no es necesario implementarla en CheckoutService.
+- Se pueden agregar servicios (EJ: en vez de un solo checkout, un servicio para órdenes, otro para clientes, otro de productos, etc). Permite implementar una arquitectura más amplia y de mayor alcance.
+- Es escalable, por lo que se puede utilizar un gateway para delegar funcionalidades de autenticación, control de acceso, enrutamiento, logging, balanceo de cargas, monitoreo, etc.
